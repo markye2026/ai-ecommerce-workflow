@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI跨境电商全流程操作指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --primary-light: #e6f0ff;
+            --secondary: #00b96b;
+            --accent: #ff6b35;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --border: #e0e0e0;
+            --text: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #fff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0052a3 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        nav button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Sections */
+        section {
+            display: none;
+            padding: 3rem 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 1rem;
+        }
+
+        /* Workflow Diagram */
+        .workflow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .workflow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .workflow-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .workflow-step p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .arrow {
+                display: none;
+            }
+        }
+
+        /* Tool Cards */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tool-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0, 102, 204, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .tool-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tool-card .tool-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .tool-card .tool-link:hover {
+            text-decoration: underline;
+        }
+
+        .tool-price {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .tool-platform {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--light);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-button:hover {
+            color: var(--primary);
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Steps */
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 1.5rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #009653;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 0.95rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                padding: 0;
+            }
+
+            nav button {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-diagram {
+                flex-direction: column;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Highlight */
+        .highlight {
+            background: var(--primary-light);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight strong {
+            color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge.free {
+            background: #e6ffe6;
+            color: var(--secondary);
+        }
+
+        .badge.paid {
+            background: #ffe6e6;
+            color: #ff6b35;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🚀 AI跨境电商全流程操作指南</h1>
+        <p>从选品到交付，用AI工具打造高效的跨境电商运营体系</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><button class="nav-btn active" data-section="overview">概览</button></li>
+            <li><button class="nav-btn" data-section="selection">选品</button></li>
+            <li><button class="nav-btn" data-section="sourcing">采购</button></li>
+            <li><button class="nav-btn" data-section="listing">Listing优化</button></li>
+            <li><button class="nav-btn" data-section="content">内容制作</button></li>
+            <li><button class="nav-btn" data-section="pricing">定价</button></li>
+            <li><button class="nav-btn" data-section="marketing">营销</button></li>
+            <li><button class="nav-btn" data-section="service">客服</button></li>
+            <li><button class="nav-btn" data-section="logistics">物流</button></li>
+            <li><button class="nav-btn" data-section="analytics">数据</button></li>
+            <li><button class="nav-btn" data-section="compliance">合规</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="active">
+            <h2>📊 AI跨境电商完整流程概览</h2>
+            
+            <div class="workflow-diagram">
+                <div class="workflow-step">
+                    <h3>1. 选品</h3>
+                    <p>市场调研与选品分析</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <h3>2. 采购</h3>
+                    <p>供应链与采购管理</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <h3>3. 优化</h3>
+                    <p>Listing与内容制作</p>
+                </div>
+            </div>
+
+            <div class="workflow-diagram">
+                <div class="workflow-step">
+                    <h3>4. 定价</h3>
+                    <p>动态定价策略</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <h3>5. 推广</h3>
+                    <p>营销与流量获取</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="workflow-step">
+                    <h3>6. 运营</h3>
+                    <p>客服、物流、数据分析</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>💡 核心价值：</strong> 通过AI工具的深度应用，跨境电商卖家可以实现人力成本下降70%，运营效率提升3-5倍，从而在激烈的市场竞争中占据优势。根据2026年数据，AI在跨境电商领域的渗透率已达78%，掌握AI工具已成为卖家的必备技能。
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">为什么选择AI工具？</h3>
+            <ul class="steps">
+                <li><strong>效率提升：</strong> AI自动化重复性工作，让您专注于战略决策。选品周期从数周压缩至分钟级。</li>
+                <li><strong>成本控制：</strong> 减少人工成本，优化库存管理，降低运营成本30-50%。</li>
+                <li><strong>数据驱动：</strong> 基于大数据分析的精准决策，提升转化率15-25%。</li>
+                <li><strong>全球覆盖：</strong> 支持多语言、多平台、多币种，轻松拓展全球市场。</li>
+            </ul>
+        </section>
+
+        <!-- Selection Section -->
+        <section id="selection">
+            <h2>🎯 市场调研与选品</h2>
+            <p>选品是跨境电商的生死线。AI工具通过分析市场趋势、竞品数据和消费者需求，帮助卖家快速锁定高潜力商品。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Helium 10</h3>
+                    <p>亚马逊卖家首选的AI工具，提供关键词研究、竞品分析、销量预测等功能。</p>
+                    <div class="tool-platform">📱 平台: Amazon</div>
+                    <a href="https://www.helium10.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">$39-$199/月</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Shulex VOC</h3>
+                    <p>AI评论分析工具，挖掘消费者未被满足的需求，发现产品改进机会。</p>
+                    <div class="tool-platform">📱 平台: Amazon, Shopify</div>
+                    <a href="https://www.shulex.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 付费版</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>妙手ERP</h3>
+                    <p>1688优质货盘AI选品，每日自动更新爆品，支持多平台一键上货。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://erp.91miaoshou.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 付费版</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">选品操作步骤</h3>
+            <ul class="steps">
+                <li>在Helium 10的Black Box中输入类目，筛选高需求、低竞争的产品。</li>
+                <li>使用Shulex分析竞品的负面评论，寻找改进点和市场空隙。</li>
+                <li>在妙手ERP中设定价格区间和关键词，系统自动生成选品计划。</li>
+                <li>每日查看更新的爆品列表，抓住市场机遇。</li>
+            </ul>
+        </section>
+
+        <!-- Sourcing Section -->
+        <section id="sourcing">
+            <h2>🏭 供应链与采购</h2>
+            <p>找到合适的供应商是保证产品质量和交期的关键。AI工具可以快速筛选真实工厂，验证供应商信息。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>SourceReady</h3>
+                    <p>AI跨平台供应商筛选，从全球海关数据、贸易展览和商业目录中验证工厂真实性。</p>
+                    <div class="tool-platform">📱 平台: 全球供应商</div>
+                    <a href="https://www.sourceready.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Accio（阿里国际站）</h3>
+                    <p>AI搜索引擎，以图搜货，快速反查竞品供应商，对比MOQ和价格。</p>
+                    <div class="tool-platform">📱 平台: 阿里国际站</div>
+                    <a href="https://accio.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>ImportYeti</h3>
+                    <p>进口数据库，验证供应商的真实出口历史和客户列表。</p>
+                    <div class="tool-platform">📱 平台: 全球贸易数据</div>
+                    <a href="https://www.importyeti.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">采购操作步骤</h3>
+            <ul class="steps">
+                <li>输入产品规格到SourceReady，系统自动匹配全球海关数据中的真实工厂。</li>
+                <li>使用Accio上传竞品图片，快速锁定源头供应商并对比MOQ。</li>
+                <li>通过ImportYeti验证供应商的出口历史和信誉。</li>
+                <li>与多个供应商对接，获取样品和报价。</li>
+            </ul>
+        </section>
+
+        <!-- Listing Section -->
+        <section id="listing">
+            <h2>✍️ 产品Listing优化</h2>
+            <p>高质量的Listing是提升转化率的关键。AI文案工具可以快速生成SEO优化的标题、描述和关键词。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>ChatGPT</h3>
+                    <p>通用AI助手，可生成高转化标题、描述和五点描述，支持多语言。</p>
+                    <div class="tool-platform">📱 平台: Amazon, Shopify, eBay</div>
+                    <a href="https://chatgpt.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + $20/月</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Jasper</h3>
+                    <p>电商专用AI文案工具，提供标题、描述、关键词等模板，一键生成。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://www.jasper.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Copy.ai</h3>
+                    <p>针对电商优化的文案生成工具，支持多种语言和文案风格。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://www.copy.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 付费版</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">Listing优化操作步骤</h3>
+            <ul class="steps">
+                <li>收集关键词列表和竞品ASIN，输入ChatGPT生成SEO优化的标题。</li>
+                <li>使用Jasper的电商模板，一键生成符合品牌调性的产品描述。</li>
+                <li>利用Copy.ai生成多语言版本，适配不同市场。</li>
+                <li>A/B测试不同的标题和描述，找到最高转化的版本。</li>
+            </ul>
+        </section>
+
+        <!-- Content Section -->
+        <section id="content">
+            <h2>🎨 产品图片与视频制作</h2>
+            <p>高质量的视觉内容能显著提升产品吸引力。AI生图和视频工具可以快速生成专业级素材。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Midjourney</h3>
+                    <p>AI生成高质量产品场景图，支持自定义风格和背景。</p>
+                    <div class="tool-platform">📱 平台: TikTok, Shopify, Instagram</div>
+                    <a href="https://www.midjourney.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">$10-$120/月</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Flair.ai</h3>
+                    <p>专为电商设计的AI生图工具，自动移除背景并合成真实场景。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://flair.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费额度 + 付费版</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>HeyGen</h3>
+                    <p>AI数字人视频生成，支持多语言解说和模特换装。</p>
+                    <div class="tool-platform">📱 平台: TikTok, YouTube, Shopify</div>
+                    <a href="https://www.heygen.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">内容制作操作步骤</h3>
+            <ul class="steps">
+                <li>在Flair.ai上传白底产品图，选择模板生成户外、居家等真实场景图。</li>
+                <li>使用Midjourney生成创意背景和场景，增强视觉冲击力。</li>
+                <li>利用HeyGen制作数字人解说视频，适配不同国家的语言。</li>
+                <li>在TikTok、YouTube等平台发布，获取更多曝光。</li>
+            </ul>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing">
+            <h2>💰 定价策略</h2>
+            <p>动态定价是提升利润的关键。AI工具可以实时监控竞品价格，自动调整定价策略。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Repricer.com</h3>
+                    <p>亚马逊自动调价工具，实时监控竞品并跟价，保证竞争力。</p>
+                    <div class="tool-platform">📱 平台: Amazon</div>
+                    <a href="https://www.repricer.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">$50-$100/月</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Prisync</h3>
+                    <p>独立站竞品价格监控，每日推送调价报告，辅助手动调整。</p>
+                    <div class="tool-platform">📱 平台: Shopify, 独立站</div>
+                    <a href="https://prisync.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Keepa</h3>
+                    <p>亚马逊价格历史分析，帮助确定最优定价点。</p>
+                    <div class="tool-platform">📱 平台: Amazon</div>
+                    <a href="https://keepa.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 付费版</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">定价操作步骤</h3>
+            <ul class="steps">
+                <li>在Repricer中设置最低利润率和最高价格上限。</li>
+                <li>系统根据竞争对手变化自动调整价格。</li>
+                <li>使用Prisync监控独立站竞品，每日查看调价报告。</li>
+                <li>定期分析价格数据，优化定价策略。</li>
+            </ul>
+        </section>
+
+        <!-- Marketing Section -->
+        <section id="marketing">
+            <h2>📢 营销推广</h2>
+            <p>AI营销工具可以帮助卖家快速生成高效的营销文案和广告素材，提升ROI。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Klaviyo</h3>
+                    <p>AI邮件营销平台，预测用户购买行为，自动化营销流程。</p>
+                    <div class="tool-platform">📱 平台: Shopify, 独立站</div>
+                    <a href="https://www.klaviyo.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 阶梯收费</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>AdCreative.ai</h3>
+                    <p>AI生成高点击率的广告素材，支持Facebook、TikTok等平台。</p>
+                    <div class="tool-platform">📱 平台: Facebook, TikTok, Google Ads</div>
+                    <a href="https://www.adcreative.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Phrasee</h3>
+                    <p>AI文案优化，生成高转化的邮件主题和广告文案。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://www.phrasee.co/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">营销操作步骤</h3>
+            <ul class="steps">
+                <li>在Klaviyo中设置AI驱动的弃购挽回流程。</li>
+                <li>使用AdCreative生成针对Facebook/TikTok的广告图，系统自动打分推荐。</li>
+                <li>利用Phrasee优化邮件主题，提升打开率。</li>
+                <li>持续A/B测试，找到最高转化的营销组合。</li>
+            </ul>
+        </section>
+
+        <!-- Service Section -->
+        <section id="service">
+            <h2>💬 客户服务</h2>
+            <p>AI客服工具可以处理80%以上的常见问题，大幅降低人工成本，提升客户满意度。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Gorgias</h3>
+                    <p>集成AI的电商客服平台，自动回复常见问题，支持多渠道。</p>
+                    <div class="tool-platform">📱 平台: Shopify, Magento, BigCommerce</div>
+                    <a href="https://www.gorgias.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>DeepL</h3>
+                    <p>业内最准的专业翻译工具，支持多语言客户沟通。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://www.deepl.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费 + 付费版</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Zendesk</h3>
+                    <p>AI客服系统，智能工单分配和自动回复。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://www.zendesk.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">客服操作步骤</h3>
+            <ul class="steps">
+                <li>在Gorgias中配置AI客服机器人，设置常见问题的自动回复。</li>
+                <li>使用DeepL将小语种评论翻译，再用AI生成得体的回复。</li>
+                <li>通过Zendesk管理多渠道客服工单，提升响应速度。</li>
+                <li>定期分析客服数据，优化FAQ库。</li>
+            </ul>
+        </section>
+
+        <!-- Logistics Section -->
+        <section id="logistics">
+            <h2>📦 物流与仓储</h2>
+            <p>AI库存预测工具可以防止断货或积压，优化供应链效率。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Forstock</h3>
+                    <p>AI库存预测，根据历史销量和季节性因素自动生成补货计划。</p>
+                    <div class="tool-platform">📱 平台: Shopify, Amazon FBA</div>
+                    <a href="https://forstock.io/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">$39/月起</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Inventory Planner</h3>
+                    <p>复杂的库存管理与采购建议，支持多仓库。</p>
+                    <div class="tool-platform">📱 平台: Shopify, Amazon</div>
+                    <a href="https://www.inventory-planner.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Sumtracker</h3>
+                    <p>多渠道库存同步，支持Shopify、Amazon、eBay等平台。</p>
+                    <div class="tool-platform">📱 平台: Shopify, Amazon, eBay</div>
+                    <a href="https://www.sumtracker.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">物流操作步骤</h3>
+            <ul class="steps">
+                <li>在Forstock中导入历史销售数据，系统自动生成12个月的补货计划。</li>
+                <li>使用Inventory Planner分析不同仓库的库存流转率，优化调拨。</li>
+                <li>通过Sumtracker同步多渠道库存，避免超卖。</li>
+                <li>定期查看库存预警，及时补货或清仓。</li>
+            </ul>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics">
+            <h2>📊 数据分析与运营</h2>
+            <p>AI数据看板可以帮助卖家快速了解业务状况，做出数据驱动的决策。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>Conjura</h3>
+                    <p>AI数据看板，分析全渠道贡献利润，支持自然语言查询。</p>
+                    <div class="tool-platform">📱 平台: Shopify, Amazon, TikTok</div>
+                    <a href="https://www.conjura.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Triple Whale</h3>
+                    <p>专为Shopify设计的归因分析，追踪多渠道广告ROI。</p>
+                    <div class="tool-platform">📱 平台: Shopify</div>
+                    <a href="https://www.triplewhale.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Google Analytics 4</h3>
+                    <p>AI驱动的网站分析，支持预测性分析和用户行为追踪。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://analytics.google.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">免费</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">数据分析操作步骤</h3>
+            <ul class="steps">
+                <li>在Conjura中提问"为什么上周利润下降"等自然语言问题。</li>
+                <li>使用Triple Whale追踪多渠道广告的真实ROI。</li>
+                <li>在Google Analytics 4中设置转化漏斗，分析用户行为。</li>
+                <li>定期生成数据报告，指导运营策略调整。</li>
+            </ul>
+        </section>
+
+        <!-- Compliance Section -->
+        <section id="compliance">
+            <h2>⚖️ 合规与风控</h2>
+            <p>AI合规工具可以帮助卖家自动检测和规避风险，确保业务合规运营。</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>iCustoms</h3>
+                    <p>AI进出口合规检测，自动核对HS编码和出口管制清单。</p>
+                    <div class="tool-platform">📱 平台: 跨境电商通用</div>
+                    <a href="https://www.icustoms.ai/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Kount</h3>
+                    <p>AI防欺诈系统，实时评分订单风险，拦截可疑交易。</p>
+                    <div class="tool-platform">📱 平台: Shopify, 企业官网</div>
+                    <a href="https://www.kount.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Sift</h3>
+                    <p>AI欺诈检测平台，支持订单、账户、支付等多维度风控。</p>
+                    <div class="tool-platform">📱 平台: 全平台通用</div>
+                    <a href="https://sift.com/" class="tool-link" target="_blank">→ 访问工具</a>
+                    <div class="tool-price">付费订阅</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: var(--primary);">合规操作步骤</h3>
+            <ul class="steps">
+                <li>在iCustoms中输入产品信息，系统自动核对HS编码和出口管制。</li>
+                <li>使用Kount配置风险评分规则，自动拦截高风险订单。</li>
+                <li>通过Sift监控账户异常行为，防止账号被盗。</li>
+                <li>定期审计合规报告，确保业务合规。</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 AI跨境电商全流程操作指南 | 由 Manus AI 提供</p>
+        <p>本指南汇总了2026年最前沿的AI工具和最佳实践，帮助跨境电商卖家提升运营效率。</p>
+        <p><a href="#overview">回到顶部</a></p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="toolModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                
+                // Remove active class from all buttons and sections
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding section
+                this.classList.add('active');
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Modal functions
+        function openModal(title, content) {
+            document.getElementById('modalBody').innerHTML = `<h3>${title}</h3><p>${content}</p>`;
+            document.getElementById('toolModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('toolModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('toolModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Tool card click handler
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h3').textContent;
+                const description = this.querySelector('p').textContent;
+                openModal(title, description);
+            });
+        });
+
+        // Smooth scroll for footer link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#overview') {
+                    e.preventDefault();
+                    window.scrollTo(0, 0);
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.6s ease';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.tool-card, .workflow-step').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
